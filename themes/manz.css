@@ -1,0 +1,229 @@
+/* @theme manz */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap');
+
+
+@view-transition {
+  navigation: auto;
+}
+
+::backdrop {
+  background: linear-gradient(126deg, indigo, deeppink);
+  padding: 2rem;
+  padding-bottom: 0.5rem;
+}
+
+.bespoke-progress-bar {
+  background: red !important;
+}
+
+:root {
+  --pad: 1.5rem;
+}
+
+section {
+  padding: 2rem;
+  padding-top: 1.5rem;
+  font-family: Outfit;
+  font-size: 20px;
+  font-weight: 200;
+  background: #181818;
+  color: #ccc;
+  text-shadow: 2px 2px 2px #0008;
+
+  &.cover {
+    background:
+      linear-gradient(to bottom, black, transparent 40% 96%, black 100%),
+      linear-gradient(to right, #000 3%, #000e 15%, #000c 20%, transparent 28%),
+      var(--cover, url(cover.jpg));
+    background-color: black;
+    background-size: auto 665px;
+    background-position: top right;
+    background-repeat: no-repeat;
+
+    h1 {
+      background: indigo;
+      padding: 0.5rem 1.5rem;
+      text-shadow: none !important;
+      max-width: max-content;
+      box-shadow: 4px 4px 4px #0009;
+      margin-bottom: 0!important;
+    }
+
+    h2 {
+      color: white;
+      margin-bottom: 0!important;
+    }
+
+    ul {
+      padding-left: 5px;
+    }
+
+    li {
+      box-shadow: 3px 3px 0 deeppink, -1px -1px 0 white;
+      margin: 1.1rem 0;
+      background: #000;
+      max-width: max-content;
+      padding: 0.5rem 1.5rem;
+      padding-left: 1rem;
+      list-style: none;
+      font-weight: 400;
+
+      &:hover {
+        background: #920853;
+        cursor: pointer;
+        text-shadow: none;
+      }
+
+      &::before {
+        --size: 22px;
+        content: "";
+        display: inline-block;
+        background: url(/assets/manzhead.png);
+        background-repeat: no-repeat;
+        background-size: 22px;
+        vertical-align: bottom;
+        padding: 0 12px 1px 0;
+        width: var(--size);
+        height: var(--size);
+      }
+    }
+
+    blockquote {
+      position: absolute;
+      right: 1rem;
+      bottom: 2rem;
+      max-width: 200px;
+      background: #000;
+      padding: 0 1rem;
+      font-size: 16px;
+      text-align: center;
+      margin: 0;
+      margin-bottom: 3rem!important;
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+  }
+
+  strong {
+    color: #fff;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin: 1rem 0 3rem 0;
+    color: #fff;
+    text-shadow:
+      1px 1px 0 #aaa,
+      2px 2px 0 #666,
+      3px 3px 0 #222;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    color: #a75bdd;
+    margin-block: 2rem;
+  }
+
+  :not(pre)>code {
+    color: gold;
+  }
+
+  img {
+    max-height: 425px;
+  }
+
+  ul {
+    list-style-type: square;
+
+    li {
+      margin: 0.5rem 0;
+    }
+
+    ::marker {
+      color: #555;
+    }
+  }
+}
+
+pre:has(code) {
+  font-family: "Victor Mono";
+  background: #000;
+  padding: var(--pad);
+  color: #aaa;
+  overflow: hidden;
+
+  white-space: pre-wrap !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+
+  code {
+    white-space: pre-wrap !important;
+  }
+}
+
+a {
+  color: #59a1ee;
+  text-decoration-style: wavy;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  text-decoration-color: color-mix(in srgb, black 50%, currentColor);
+
+  &:has(> code) {
+    text-decoration-style: solid;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: gold;
+  }
+
+  &:hover {
+    color: gold;
+  }
+}
+
+.language-bash .token:is(.function, .builtin) {
+  color: #0dc723;
+}
+
+kbd {
+  white-space: nowrap;
+  font-family: "Victor Mono", "VictorMono MNF", Consolas, monospace;
+  color: #333;
+  cursor: pointer;
+  user-select: none;
+  background: linear-gradient(#777, #555);
+  border-radius: 5px;
+  margin: 0 2px;
+  padding: 3px 8px;
+  text-shadow: none;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  display: inline-block;
+  position: relative;
+  top: -2px;
+  box-shadow: inset 0 -2px #0004, 0 2px #333;
+}
+
+table {
+  border: 1px solid #3f3f3f;
+  border-collapse: collapse;
+
+  th, td {
+    border: 1px solid #3f3f3f;
+    padding: 0.5rem 1rem;
+  }
+}
+
+img.mark {
+  border: 5px solid white;
+}

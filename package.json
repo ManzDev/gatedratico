@@ -1,0 +1,38 @@
+{
+  "name": "gatedratico",
+  "version": "0.1.0",
+  "description": "Generador de presentaciones a partir de Markdown con Marp, Bespoke y plugins Web Components",
+  "type": "module",
+  "main": "src/cli/index.js",
+  "bin": {
+    "gatedratico": "./.bin/gatedratico.js"
+  },
+  "scripts": {
+    "dev": "node .bin/gatedratico.js dev",
+    "build": "node .bin/gatedratico.js build",
+    "clean": "node .bin/gatedratico.js clean",
+    "deploy": "gh-pages -d dist"
+  },
+  "keywords": [
+    "slides",
+    "marp",
+    "bespoke",
+    "webcomponents",
+    "markdown"
+  ],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@11.5.2",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@marp-team/marp-core": "^4.2.0",
+    "chokidar": "^5.0.0",
+    "live-server": "^1.2.2",
+    "prismjs": "^1.30.0"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}

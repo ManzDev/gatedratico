@@ -1,0 +1,7 @@
+# Esto es un robots.txt normal y corriente.
+#
+# Si no te interesa, te dejo este video:
+# https://www.youtube.com/watch?v=NUYvbT6vTPs
+
+User-agent: *
+Disallow: /contact/
