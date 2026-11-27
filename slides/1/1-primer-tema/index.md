@@ -130,6 +130,8 @@ El enlace abre la imagen en el diálogo. También puede cerrarse con clic o `Esc
 
 ## ShowDemo
 
+<split-slide size="40">
+
 ```html
 <style>
   button {
@@ -147,6 +149,8 @@ El enlace abre la imagen en el diálogo. También puede cerrarse con clic o `Esc
 ```
 
 <show-demo></show-demo>
+
+</split-slide>
 
 ---
 

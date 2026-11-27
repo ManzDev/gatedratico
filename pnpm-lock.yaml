@@ -11,6 +11,18 @@ importers:
       '@marp-team/marp-core':
         specifier: ^4.2.0
         version: 4.4.0
+      bespoke:
+        specifier: 1.1.0
+        version: 1.1.0
+      bespoke-classes:
+        specifier: 1.0.0
+        version: 1.0.0(bespoke@1.1.0)
+      bespoke-hash:
+        specifier: 1.1.0
+        version: 1.1.0(bespoke@1.1.0)
+      bespoke-progress:
+        specifier: 1.0.0
+        version: 1.0.0(bespoke@1.1.0)
       chokidar:
         specifier: ^5.0.0
         version: 5.0.0
@@ -147,6 +159,28 @@ packages:
 
   bcryptjs@2.4.3:
     resolution: {integrity: sha512-V/Hy/X9Vt7f3BbPJEi8BdVFMByHi+jNXrYkW3huaybV/kQ0KJg0Y6PkEMbn+zeT+i+SiKZ/HMqJGIIt4LZDqNQ==}
+
+  bespoke-classes@1.0.0:
+    resolution: {integrity: sha512-5OstJ82VGBVQvWji0dUMJuFi4b/huSG4vr3nORJ7RCxML8AGLpxGB8nRaZ89ptNzA61wddGK3pwLarQo3+mhAA==}
+    engines: {node: '>=0.10.0'}
+    peerDependencies:
+      bespoke: ^1.0.0
+
+  bespoke-hash@1.1.0:
+    resolution: {integrity: sha512-evmt0lqnlYEww8YNDbi+wrTnomOQ2NEmZnA1mOGuBfRGjMARQVdV1T9RUh07OAibCECl1oyNDt4QPol4yc1q8w==}
+    engines: {node: '>=0.10.0'}
+    peerDependencies:
+      bespoke: ^1.0.0
+
+  bespoke-progress@1.0.0:
+    resolution: {integrity: sha512-nCQscyc15/MivQAPHsNQYd2x4p5m7v/783GBpKfk5f+HGYfNT3VX46Fhm8zOMme+DAY4bcTcpp2kcaJZr140rA==}
+    engines: {node: '>=0.8.0'}
+    peerDependencies:
+      bespoke: ^1.0.0
+
+  bespoke@1.1.0:
+    resolution: {integrity: sha512-jY5de6p2p3ei3/EchehpQCW8VOYNwI1v2paUm9DeW63913zwUrcZRS2Ao2CiCJQNX3Ko0kNrKwQMIsG2PjQVUg==}
+    engines: {node: '>= 0.10.0'}
 
   binary-extensions@1.13.1:
     resolution: {integrity: sha512-Un7MIEDdUC5gNpcGDV97op1Ywk748MpHcFTHoYs6qnj1Z3j7I53VG3nwZhKzoBZmbdRNnb6WRdFlwl7tSDuZGw==}
@@ -1140,6 +1174,20 @@ snapshots:
   batch@0.6.1: {}
 
   bcryptjs@2.4.3: {}
+
+  bespoke-classes@1.0.0(bespoke@1.1.0):
+    dependencies:
+      bespoke: 1.1.0
+
+  bespoke-hash@1.1.0(bespoke@1.1.0):
+    dependencies:
+      bespoke: 1.1.0
+
+  bespoke-progress@1.0.0(bespoke@1.1.0):
+    dependencies:
+      bespoke: 1.1.0
+
+  bespoke@1.1.0: {}
 
   binary-extensions@1.13.1: {}
 

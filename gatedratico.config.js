@@ -21,11 +21,6 @@ export default {
     basePath: '/',
   },
 
-  cdn: {
-    bespoke: '1.0.0',
-    prism: '1.30.0',
-  },
-
   // Opciones extra para el constructor de Marp.
   marp: {},
   server: {

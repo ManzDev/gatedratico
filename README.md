@@ -91,7 +91,7 @@ El contrato completo está en [docs/PLUGINS.md](docs/PLUGINS.md).
 - Rutas de contenido, temas, assets, cliente y salida.
 - Tema Marp por defecto.
 - Título, idioma, logo y `basePath`.
-- Versiones CDN de Bespoke y Prism.
+- Bespoke, sus plugins y el CSS de Prism se copian desde `node_modules` a `dist/runtime/vendor/`.
 - Puerto y host del servidor.
 - Plugins activos.
 

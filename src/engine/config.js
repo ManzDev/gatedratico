@@ -17,10 +17,6 @@ export const DEFAULT_CONFIG = {
     logo: 'assets/logo-bootcamp.png',
     basePath: '/',
   },
-  cdn: {
-    bespoke: '1.0.0',
-    prism: '1.30.0',
-  },
   marp: {},
   server: {
     port: 8080,

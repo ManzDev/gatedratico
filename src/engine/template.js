@@ -24,7 +24,7 @@ export function rewriteCssUrls(css, basePath) {
 export function renderDocument({ html, css, config, title }) {
   const basePath = config.site.basePath;
   const runtimeDir = config.runtimeDir;
-  const cdn = config.cdn;
+  const vendorDir = `${runtimeDir}/vendor`;
   const plugins = Array.isArray(config.plugins?.enabled)
     ? config.plugins.enabled.join(',')
     : '';
@@ -33,7 +33,7 @@ export function renderDocument({ html, css, config, title }) {
     : '';
 
   return `<!DOCTYPE html>
-<html lang="${escapeHtml(config.site.lang)}">
+<html lang="${escapeHtml(config.site.lang)}" class="gatedratico-booting">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -42,11 +42,20 @@ export function renderDocument({ html, css, config, title }) {
   <meta name="gatedratico-runtime" content="${escapeHtml(runtimeDir)}">
   <meta name="gatedratico-plugins" content="${escapeHtml(plugins)}">
   <title>${escapeHtml(title)}</title>
-  <script src="https://cdn.jsdelivr.net/npm/bespoke@${cdn.bespoke}/dist/bespoke.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bespoke-classes@${cdn.bespoke}/dist/bespoke-classes.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bespoke-hash@${cdn.bespoke}/dist/bespoke-hash.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bespoke-progress@${cdn.bespoke}/dist/bespoke-progress.min.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@${cdn.prism}/themes/prism-okaidia.min.css">
+  <style>
+    html.gatedratico-booting body { background: #040404; }
+    html.gatedratico-booting #presentation { visibility: hidden; }
+  </style>
+  <script>
+    setTimeout(function () {
+      document.documentElement.classList.remove('gatedratico-booting');
+    }, 3000);
+  </script>
+  <script src="${escapeHtml(withBasePath(basePath, `${vendorDir}/bespoke.min.js`))}"></script>
+  <script src="${escapeHtml(withBasePath(basePath, `${vendorDir}/bespoke-classes.min.js`))}"></script>
+  <script src="${escapeHtml(withBasePath(basePath, `${vendorDir}/bespoke-hash.min.js`))}"></script>
+  <script src="${escapeHtml(withBasePath(basePath, `${vendorDir}/bespoke-progress.min.js`))}"></script>
+  <link rel="stylesheet" href="${escapeHtml(withBasePath(basePath, `${vendorDir}/prism-okaidia.min.css`))}">
   <style>
 ${rewriteCssUrls(css, basePath)}
   </style>

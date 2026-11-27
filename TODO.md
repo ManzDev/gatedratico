@@ -2,7 +2,8 @@
 
 ## Pendiente de revisar
 
-- [ ] **Vendorizar Bespoke y Prism**: ahora se cargan desde jsDelivr. Valorar copiarlos a `public/vendor/` para builds offline y versiones fijas.
+- [x] **Bespoke desde npm**: Bespoke y sus plugins se copian desde `node_modules` a `dist/runtime/vendor/`; ya no se cargan desde CDN.
+- [x] **Prism desde npm**: el CSS de Prism se copia desde `node_modules` a `dist/runtime/vendor/`. El resaltado sigue ejecutándose en el build con el paquete `prismjs`.
 - [ ] **Carga dinámica de plugins**: `config.plugins.enabled` filtra qué plugins se instalan, pero todos los módulos se importan igualmente. Valorar `import()` dinámico y activación por deck/frontmatter.
 - [ ] **Diseño de la landing**: `src/engine/landing.js` genera y actualiza `dist/index.html` cuando cambian los mazos. Rediseñar la página y valorar más metadatos (portada, descripción, orden manual).
 - [ ] **Migrar los mazos reales**: este repo arranca con un deck de ejemplo. Copiar el contenido definitivo a `slides/`.

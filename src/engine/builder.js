@@ -7,6 +7,7 @@ import { log } from './logger.js';
 import { createMarp } from './marp.js';
 import { renderDocument } from './template.js';
 import { loadThemes } from './themes.js';
+import { copyVendor } from './vendor.js';
 
 function isInside(root, file) {
   const path = relative(root, file);
@@ -57,6 +58,7 @@ export async function createBuilder(config) {
     if (copyStatic) {
       await copyPublic(config);
       await copyClient(config);
+      await copyVendor(config);
     }
 
     await refreshDecks();
