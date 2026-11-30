@@ -1,32 +1,12 @@
 # Gatedratico
 
-Generador de presentaciones a partir de una estructura de carpetas con ficheros Markdown.
+![Gatedratico](docs/gatedratico.png)
 
-- **Marp Core** convierte Markdown en slides.
-- **Bespoke** gestiona la navegación en el navegador.
-- **Prism** resalta el código.
-- **Web Components** extienden el comportamiento mediante plugins.
-- **chokidar + live-server** reconstruyen y recargan en desarrollo.
+Generador de presentaciones a partir de una estructura de carpetas con ficheros Markdown. En la carpeta `slides/` pueden existir varias carpetas que a su vez tengan subcarpeta por cada clase o contenido. Estas subcarpetas tendrán:
 
-## Requisitos
-
-- Node.js 20 o superior.
-- pnpm.
-
-```bash
-pnpm install
-pnpm dev
-```
-
-`pnpm dev` genera `dist/`, arranca el servidor en `http://127.0.0.1:8080/` y observa cambios.
-
-```bash
-pnpm build   # build único
-pnpm clean   # borra dist/
-pnpm deploy  # publica dist/ con gh-pages
-```
-
-## Estructura
+- Un fichero `index.md` con el contenido
+- Imágenes, vídeos, JSON, ZIP y cualquier asset que necesite el deck.
+- HTML auxiliar para iframes.
 
 ```text
 slides/
@@ -36,15 +16,22 @@ slides/
         └── demo.png
 ```
 
-Cada carpeta de deck puede contener:
-
-- Uno o varios `.md`.
-- Imágenes, vídeos, JSON, ZIP y cualquier asset que necesite el deck.
-- HTML auxiliar para iframes.
-
 Los assets se copian a `dist/` conservando la ruta relativa. Los `.md` no se copian.
 
-### Frontmatter
+## Requisitos
+
+- Node 20+
+- pnpm
+
+```bash
+pnpm install      # Instala dependencias
+pnpm dev          # Genera dist/ y arranca servidor
+pnpm build        # Creación del build
+pnpm clean        # Elimina dist/
+pnpm deploy       # Publica dist/ en GitHub Pages
+```
+
+### Sintaxis del frontmatter
 
 ```md
 ---
@@ -69,11 +56,16 @@ Los plugins activos se configuran en `gatedratico.config.js`:
 
 ```js
 plugins: {
-  enabled: ['icon-logo', 'split-slide', 'interactive-step', 'paint-mode', 'preview-code', 'show-demo'],
+  enabled: [
+    'icon-logo',
+    'split-slide',
+    'interactive-step',
+    'paint-mode',
+    'preview-code',
+    'show-demo'
+  ],
 }
 ```
-
-Plugins incluidos:
 
 - `icon-logo`: `<icon-logo id="css"></icon-logo>` usa `/icons.svg`.
 - `split-slide`: `<split-slide size="60,40">...</split-slide>`.
@@ -82,7 +74,7 @@ Plugins incluidos:
 - `preview-code`: muestra una vista previa del código HTML.
 - `show-demo`: ejecuta el bloque de código anterior en un iframe.
 
-El contrato completo está en [docs/PLUGINS.md](docs/PLUGINS.md).
+Más info en [docs/PLUGINS.md](docs/PLUGINS.md).
 
 ## Configuración
 
@@ -106,6 +98,12 @@ Para personalizarla:
 
 No edites `dist/index.html` a mano: si conserva el marcador de Gatedratico, se regenerará.
 
-## Deuda técnica
+## Herramientas
 
-Ver [TODO.md](TODO.md).
+Se utilizan varias herramientas:
+
+- **Marp Core** para convertir Markdown en slides
+- **Bespoke** gestiona la navegación de slides
+- **Prism** resalta fragmentos de código
+- **Web Components** para extender el comportamiento vía plugins
+- **chokidar + live-server** servidor local con autoreload
