@@ -18,6 +18,12 @@ slides/
 
 Los assets se copian a `dist/` conservando la ruta relativa. Los `.md` no se copian.
 
+Si simplemente quieres usarlo para crear tus slides, puedes utilizar este comando que te clonará el proyecto sin el historial de git:
+
+```bash
+npx giget gh:ManzDev/gatedratico mySlides
+```
+
 ## Requisitos
 
 - Node 20+
@@ -79,7 +85,7 @@ plugins: {
 - `split-slide`: `<split-slide size="60,40">...</split-slide>`.
 - `interactive-step`: pasos internos navegables dentro de una slide.
 - `paint-mode`: pinta sobre la presentación con `Ctrl + clic derecho`; `Esc` desactiva.
-- `pdf-export`: añade **Guardar a PDF** al sidebar y usa `window.print()` con estilos `@page` y `@media print`; imprime todas las slides, una por página 16:9.
+- `pdf-export`: añade un badge **PDF** al sidebar y usa `window.print()` con estilos `@page` y `@media print`; imprime todas las slides, una por página 16:9.
 - `preview-code`: muestra una vista previa del código HTML.
 - `show-demo`: ejecuta el bloque de código anterior en un iframe.
 

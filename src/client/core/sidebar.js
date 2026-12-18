@@ -107,13 +107,19 @@ export function setupSidebar(
       continue;
     }
 
-    const button = createElement(
-      'button',
-      'gatedratico-sidebar__action',
-      action.label,
-    );
+    const button = createElement('button', 'gatedratico-sidebar__action');
     button.type = 'button';
+    button.title = action.title || action.label;
     if (action.id) button.dataset.action = String(action.id);
+
+    if (typeof action.icon === 'string' && action.icon.trim()) {
+      const icon = createElement('span', 'gatedratico-sidebar__action-icon');
+      icon.setAttribute('aria-hidden', 'true');
+      icon.innerHTML = action.icon;
+      button.append(icon);
+    }
+
+    button.append(createElement('span', 'gatedratico-sidebar__action-label', action.label));
 
     button.addEventListener('click', () => {
       setOpen(false);
@@ -126,9 +132,16 @@ export function setupSidebar(
   const footer = createElement('footer', 'gatedratico-sidebar__footer');
   footer.innerHTML = SHORTCUTS;
 
-  aside.append(header, current, nav);
-  if (actionGroup.childElementCount > 0) aside.append(actionGroup);
-  aside.append(footer);
+  if (actionGroup.childElementCount > 0) {
+    const shortcutRow = createElement('div', 'gatedratico-sidebar__footer-row');
+    const firstShortcut = footer.firstElementChild;
+
+    if (firstShortcut) shortcutRow.append(firstShortcut);
+    shortcutRow.append(actionGroup);
+    footer.prepend(shortcutRow);
+  }
+
+  aside.append(header, current, nav, footer);
 
   const toggleButton = createElement('button', 'gatedratico-sidebar-toggle');
   toggleButton.type = 'button';

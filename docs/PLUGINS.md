@@ -59,13 +59,15 @@ Esto permite que `interactive-step` avance sus pasos antes de que Bespoke cambie
 ctx.addSidebarAction({
   id: 'mi-accion',
   label: 'Mi acción',
+  title: 'Descripción opcional',
+  icon: '<svg>...</svg>',
   onSelect({ deck, close }) {
     // close() cierra el panel.
   },
 });
 ```
 
-El botón se renderiza antes de las instrucciones de atajos. Si no hay acciones, no se muestra el bloque.
+El botón se renderiza como badge a la derecha del atajo de navegación. `icon` es opcional. Si no hay acciones, no se muestra el bloque.
 
 ## Ejemplo mínimo
 
