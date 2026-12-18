@@ -388,7 +388,8 @@ body.gatedratico-sidebar-open .gatedratico-sidebar {
 .gatedratico-sidebar-toggle {
   position: absolute;
   top: 0.5rem;
-  left: 0.5rem;
+  left: max(0.75rem, calc((100vw - min(100vw, 100vh * 16 / 9)) / 4 - 2rem));
+  left: max(0.75rem, calc((100vw - min(100vw, 100dvh * 16 / 9)) / 4 - 2rem));
   z-index: 80;
   width: 4rem;
   height: 4rem;
@@ -397,9 +398,6 @@ body.gatedratico-sidebar-open .gatedratico-sidebar {
   border-radius: 0;
   background: transparent;
   backdrop-filter: none;
-  transition:
-    opacity 0.15s ease,
-    transform 0.15s ease;
 }
 
 .gatedratico-sidebar-toggle:hover,
@@ -411,6 +409,8 @@ body.gatedratico-sidebar-open .gatedratico-sidebar {
 
 .gatedratico-sidebar-toggle:hover .gatedratico-sidebar-toggle-icon,
 .gatedratico-sidebar-toggle:focus-visible .gatedratico-sidebar-toggle-icon {
+  width: 106%;
+  height: 106%;
   filter:
     drop-shadow(1.5px 0 0 #fff)
     drop-shadow(-1.5px 0 0 #fff)
@@ -424,13 +424,12 @@ body.gatedratico-sidebar-open .gatedratico-sidebar {
   height: 100%;
   object-fit: contain;
   pointer-events: none;
+  filter: grayscale(100%);
   transition: filter 0.15s ease;
 }
 
 body.gatedratico-sidebar-open .gatedratico-sidebar-toggle {
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(-0.5rem);
+  display: none;
 }
 
 .gatedratico-sidebar-backdrop {
