@@ -19,7 +19,18 @@ export function setupNavigation(deck, context) {
 
   addEventListener('keydown', (event) => {
     const activeElement = document.activeElement;
-    if (activeElement && activeElement.nodeName !== 'BODY') return;
+    const isEditable =
+      activeElement &&
+      (activeElement.isContentEditable ||
+        /^(INPUT|TEXTAREA|SELECT)$/.test(activeElement.nodeName));
+
+    if (isEditable) return;
+
+    const isOwnUi = activeElement?.closest?.(
+      '.gatedratico-sidebar, .gatedratico-sidebar-toggle',
+    );
+
+    if (activeElement && activeElement.nodeName !== 'BODY' && !isOwnUi) return;
 
     const slide = document.querySelector('section.bespoke-active');
 

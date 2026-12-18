@@ -50,6 +50,13 @@ El tema se puede elegir con `theme: nombre-del-tema` en el frontmatter. El tema 
 
 Las slides con `_class: cover` usan `cover.jpg` de la carpeta del deck como fondo por defecto. Para cambiarlo, define `--cover` con otra imagen o gradiente.
 
+## Presentación e interfaz
+
+- La slide se escala manteniendo 16:9 dentro del viewport visible, sin barras de desplazamiento en escritorio.
+- El panel lateral muestra título, slide actual e índice navegable. Se abre con el botón superior izquierdo o con `M`, y se cierra con `Esc`.
+- El logo actúa como marca de agua superpuesta en la esquina superior derecha de la slide actual.
+- En pantallas de hasta 720 px de ancho las slides se apilan en vertical; cada tarjeta conserva su marca de agua y la barra de progreso sigue el scroll.
+
 ## Plugins
 
 Los plugins activos se configuran en `gatedratico.config.js`:

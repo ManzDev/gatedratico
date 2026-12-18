@@ -62,8 +62,13 @@ ${rewriteCssUrls(css, basePath)}
   <link rel="stylesheet" href="${escapeHtml(withBasePath(basePath, `${runtimeDir}/styles/runtime.css`))}">
 </head>
 <body>
+  <div class="gatedratico-app">
+    <div class="gatedratico-viewport">
+      <div class="gatedratico-stage${logo ? ' has-logo' : ''}">
 ${html}
-  ${logo}
+${logo ? `        ${logo}\n` : ''}      </div>
+    </div>
+  </div>
   <dialog></dialog>
   <script type="module" src="${escapeHtml(withBasePath(basePath, `${runtimeDir}/main.js`))}"></script>
 </body>

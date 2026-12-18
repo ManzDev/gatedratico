@@ -8,12 +8,6 @@
   navigation: auto;
 }
 
-::backdrop {
-  background: linear-gradient(126deg, indigo, deeppink);
-  padding: 2rem;
-  padding-bottom: 0.5rem;
-}
-
 .bespoke-progress-bar {
   background: red !important;
 }
