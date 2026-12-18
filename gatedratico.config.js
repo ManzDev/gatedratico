@@ -9,6 +9,7 @@ export default {
   themesDir: 'themes',
   publicDir: 'public',
   clientDir: 'src/client',
+  iconsDir: 'src/icons',
   outDir: 'dist',
   runtimeDir: 'runtime',
   defaultTheme: 'manz',   // Default Marp Theme (un @theme de themes/*.css)

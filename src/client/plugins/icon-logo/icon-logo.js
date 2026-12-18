@@ -19,8 +19,10 @@ export class IconLogo extends HTMLElement {
   connectedCallback() {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    const pack = this.getAttribute('pack') || 'icons';
+    const id = this.getAttribute('id') ?? 'js';
 
-    use.setAttribute('href', `${resolveAsset('icons.svg')}#${this.getAttribute('id') ?? 'js'}`);
+    use.setAttribute('href', `${resolveAsset(`${pack}.svg`)}#${id}`);
     svg.append(use);
     svg.classList.add('small');
 

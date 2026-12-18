@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { copyClient, copyPublic, copyTree, isIgnoredAsset, removeAsset, syncAsset } from './assets.js';
 import { extractTitle, findDecks } from './deck.js';
+import { copyIconSprites, generateIcons } from './icons.js';
 import { ensureLandingPage } from './landing.js';
 import { log } from './logger.js';
 import { createMarp } from './marp.js';
@@ -56,6 +57,7 @@ export async function createBuilder(config) {
 
   async function buildAll({ copyStatic = true } = {}) {
     if (copyStatic) {
+      await generateIcons(config);
       await copyPublic(config);
       await copyClient(config);
       await copyVendor(config);
@@ -98,6 +100,12 @@ export async function createBuilder(config) {
 
     if (isInside(config.paths.themes, absolute)) {
       await rebuildAll();
+      return;
+    }
+
+    if (isInside(config.paths.icons, absolute)) {
+      await generateIcons(config);
+      await copyIconSprites(config);
       return;
     }
 

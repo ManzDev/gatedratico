@@ -18,6 +18,7 @@ export function startWatcher({ builder, config }) {
     config.paths.themes,
     config.paths.public,
     config.paths.client,
+    config.paths.icons,
   ];
 
   const watcher = chokidar.watch(paths, {

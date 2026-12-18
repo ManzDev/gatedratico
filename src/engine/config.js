@@ -8,6 +8,7 @@ export const DEFAULT_CONFIG = {
   themesDir: 'themes',
   publicDir: 'public',
   clientDir: 'src/client',
+  iconsDir: 'src/icons',
   outDir: 'dist',
   runtimeDir: 'runtime',
   defaultTheme: 'manz',
@@ -91,6 +92,7 @@ export async function loadConfig(root = process.cwd(), overrides = {}) {
       themes: resolve(root, config.themesDir),
       public: resolve(root, config.publicDir),
       client: resolve(root, config.clientDir),
+      icons: resolve(root, config.iconsDir),
       out: resolve(root, config.outDir),
     },
   };

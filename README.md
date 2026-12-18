@@ -81,7 +81,7 @@ plugins: {
 }
 ```
 
-- `icon-logo`: `<icon-logo id="css"></icon-logo>` usa `/icons.svg`.
+- `icon-logo`: `<icon-logo id="css"></icon-logo>` usa el pack `icons` (`/icons.svg`); `pack="otro"` carga `/otro.svg`.
 - `split-slide`: `<split-slide size="60,40">...</split-slide>`.
 - `interactive-step`: pasos internos navegables dentro de una slide.
 - `paint-mode`: pinta sobre la presentación con `Ctrl + clic derecho`; `Esc` desactiva.
@@ -91,11 +91,22 @@ plugins: {
 
 Más info en [docs/PLUGINS.md](docs/PLUGINS.md).
 
+## Iconos
+
+Los iconos fuente viven en `src/icons/<pack>/*.svg`. Con `vite-plugin-supersvg`, cada carpeta genera un sprite `public/<pack>.svg` al arrancar `pnpm dev` o `pnpm build`, y se regenera cuando cambian los SVG.
+
+```md
+<icon-logo id="js"></icon-logo>
+<icon-logo pack="social" id="github"></icon-logo>
+```
+
+`pack` es opcional y por defecto es `icons` (`src/icons/icons/` → `public/icons.svg`). El atributo `id` elige el icono dentro del sprite.
+
 ## Configuración
 
 `gatedratico.config.js` centraliza:
 
-- Rutas de contenido, temas, assets, cliente y salida.
+- Rutas de contenido, temas, assets, cliente, iconos y salida.
 - Tema Marp por defecto.
 - Título, idioma, logo y `basePath`.
 - Bespoke, sus plugins y el CSS de Prism se copian desde `node_modules` a `dist/runtime/vendor/`.

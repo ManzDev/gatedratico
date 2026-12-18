@@ -34,7 +34,8 @@
     "bespoke-progress": "1.0.0",
     "chokidar": "^5.0.0",
     "live-server": "^1.2.2",
-    "prismjs": "^1.30.0"
+    "prismjs": "^1.30.0",
+    "vite-plugin-supersvg": "^0.0.7"
   },
   "devDependencies": {
     "gh-pages": "^6.3.0"

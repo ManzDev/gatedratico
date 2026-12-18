@@ -91,7 +91,7 @@ console.log(third);
 ## Iconos
 
 - <icon-logo id="js"></icon-logo> Icono cargado desde `icons.svg`
-- <icon-logo id="css"></icon-logo> Icono de CSS
+- <icon-logo pack="icons" id="css"></icon-logo> Icono de CSS con pack explícito
 - <icon-logo id="html"></icon-logo> Icono de HTML
 
 ---
