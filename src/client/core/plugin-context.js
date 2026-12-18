@@ -13,6 +13,7 @@ function resolveRuntimeAsset(path) {
 export function createPluginContext() {
   const styles = [];
   const navigationHandlers = [];
+  const sidebarActions = [];
 
   return {
     registerComponent(tag, Component) {
@@ -33,6 +34,23 @@ export function createPluginContext() {
 
     getNavigationHandlers() {
       return navigationHandlers;
+    },
+
+    addSidebarAction(action) {
+      if (
+        !action ||
+        typeof action !== 'object' ||
+        typeof action.label !== 'string' ||
+        !action.label.trim()
+      ) {
+        return;
+      }
+
+      sidebarActions.push(action);
+    },
+
+    getSidebarActions() {
+      return sidebarActions;
     },
 
     resolve: resolveAsset,

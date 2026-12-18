@@ -1,6 +1,7 @@
 import iconLogo from './icon-logo/index.js';
 import interactiveStep from './interactive-step/index.js';
 import paintMode from './paint-mode/index.js';
+import pdfExport from './pdf-export/index.js';
 import previewCode from './preview-code/index.js';
 import showDemo from './show-demo/index.js';
 import splitSlide from './split-slide/index.js';
@@ -10,6 +11,7 @@ export const plugins = [
   splitSlide,
   interactiveStep,
   paintMode,
+  pdfExport,
   previewCode,
   showDemo,
 ];

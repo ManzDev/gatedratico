@@ -68,6 +68,7 @@ plugins: {
     'split-slide',
     'interactive-step',
     'paint-mode',
+    'pdf-export',
     'preview-code',
     'show-demo'
   ],
@@ -78,6 +79,7 @@ plugins: {
 - `split-slide`: `<split-slide size="60,40">...</split-slide>`.
 - `interactive-step`: pasos internos navegables dentro de una slide.
 - `paint-mode`: pinta sobre la presentación con `Ctrl + clic derecho`; `Esc` desactiva.
+- `pdf-export`: añade **Guardar a PDF** al sidebar y usa `window.print()` con estilos `@page` y `@media print`; imprime todas las slides, una por página 16:9.
 - `preview-code`: muestra una vista previa del código HTML.
 - `show-demo`: ejecuta el bloque de código anterior en un iframe.
 

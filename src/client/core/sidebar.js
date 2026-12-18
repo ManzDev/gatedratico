@@ -24,7 +24,10 @@ function createElement(tag, className, text) {
   return element;
 }
 
-export function setupSidebar(deck, { title = document.title, onNavigate } = {}) {
+export function setupSidebar(
+  deck,
+  { title = document.title, actions = [], onNavigate } = {},
+) {
   const app = document.querySelector('.gatedratico-app') ?? document.body;
   const slides = deck.slides ?? [];
   const slideTitles = slides.map(getSlideTitle);
@@ -96,10 +99,36 @@ export function setupSidebar(deck, { title = document.title, onNavigate } = {}) 
   });
   nav.append(outline);
 
+  const actionGroup = createElement('div', 'gatedratico-sidebar__actions');
+  const validActions = Array.isArray(actions) ? actions : [];
+
+  for (const action of validActions) {
+    if (!action || typeof action.label !== 'string' || !action.label.trim()) {
+      continue;
+    }
+
+    const button = createElement(
+      'button',
+      'gatedratico-sidebar__action',
+      action.label,
+    );
+    button.type = 'button';
+    if (action.id) button.dataset.action = String(action.id);
+
+    button.addEventListener('click', () => {
+      setOpen(false);
+      action.onSelect?.({ deck, close: () => setOpen(false) });
+    });
+
+    actionGroup.append(button);
+  }
+
   const footer = createElement('footer', 'gatedratico-sidebar__footer');
   footer.innerHTML = SHORTCUTS;
 
-  aside.append(header, current, nav, footer);
+  aside.append(header, current, nav);
+  if (actionGroup.childElementCount > 0) aside.append(actionGroup);
+  aside.append(footer);
 
   const toggleButton = createElement('button', 'gatedratico-sidebar-toggle');
   toggleButton.type = 'button';

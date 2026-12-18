@@ -38,12 +38,17 @@ export function renderDocument({ html, css, config, title }) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="Gatedratico">
+  <meta name="theme-color" content="#000">
   <meta name="gatedratico-base" content="${escapeHtml(basePath)}">
   <meta name="gatedratico-runtime" content="${escapeHtml(runtimeDir)}">
   <meta name="gatedratico-plugins" content="${escapeHtml(plugins)}">
   <title>${escapeHtml(title)}</title>
+  <link rel="preload" href="${escapeHtml(withBasePath(basePath, 'assets/fonts/jost-vf.woff2'))}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${escapeHtml(withBasePath(basePath, 'assets/fonts/science-gothic-cond.woff2'))}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${escapeHtml(withBasePath(basePath, 'assets/fonts/miriam-libre-vf.woff2'))}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${escapeHtml(withBasePath(basePath, 'assets/fonts/helix-mono-400.woff2'))}" as="font" type="font/woff2" crossorigin>
   <style>
-    html.gatedratico-booting body { background: #040404; }
+    html.gatedratico-booting body { background: #000; }
     html.gatedratico-booting #presentation { visibility: hidden; }
   </style>
   <script>

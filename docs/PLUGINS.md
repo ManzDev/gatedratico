@@ -28,6 +28,7 @@ export default {
 | `ctx.registerComponent(tag, Class)` | Registra un custom element. Evita duplicados. |
 | `ctx.addStyles(url)` | Añade una hoja de estilos global. La URL es relativa a `dist/runtime/`. |
 | `ctx.addNavigationHandler(handler)` | Añade un interceptor de navegación. |
+| `ctx.addSidebarAction(action)` | Añade un botón al final del sidebar, antes de los atajos. |
 | `ctx.resolve(path)` | Resuelve una ruta con `basePath`. |
 | `ctx.applyStyles()` | Inyecta las hojas registradas. Lo llama el instalador. |
 
@@ -49,6 +50,22 @@ La carga dinámica está pendiente en [TODO.md](../TODO.md).
 `core/navigation.js` recorre los handlers en orden. El primero que devuelve `true` consume la tecla.
 
 Esto permite que `interactive-step` avance sus pasos antes de que Bespoke cambie de slide.
+
+## Acciones del sidebar
+
+`ctx.addSidebarAction(action)` registra un botón en el panel lateral, en el orden de instalación:
+
+```js
+ctx.addSidebarAction({
+  id: 'mi-accion',
+  label: 'Mi acción',
+  onSelect({ deck, close }) {
+    // close() cierra el panel.
+  },
+});
+```
+
+El botón se renderiza antes de las instrucciones de atajos. Si no hay acciones, no se muestra el bloque.
 
 ## Ejemplo mínimo
 

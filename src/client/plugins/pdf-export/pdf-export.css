@@ -1,0 +1,125 @@
+@page {
+  size: 1280px 720px;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #000 !important;
+    color-scheme: dark;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body::before,
+  body::after,
+  .gatedratico-sidebar,
+  .gatedratico-sidebar-toggle,
+  .gatedratico-sidebar-backdrop,
+  .bespoke-progress-parent,
+  .gatedratico-stage > img.logo,
+  dialog,
+  body > canvas,
+  .gatedratico-paint-color {
+    display: none !important;
+  }
+
+  .gatedratico-app,
+  .gatedratico-viewport,
+  .gatedratico-stage,
+  #presentation {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    aspect-ratio: auto !important;
+    overflow: visible !important;
+    container-type: normal !important;
+    background: transparent !important;
+    transition: none !important;
+  }
+
+  #presentation > section,
+  #presentation > section.bespoke-slide,
+  #presentation > section.bespoke-active,
+  #presentation > section.bespoke-inactive {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    flex: none !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #000 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    overflow: hidden !important;
+    transform: none !important;
+    transition: none !important;
+    break-before: auto !important;
+    page-break-before: auto !important;
+    break-after: page !important;
+    page-break-after: always !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    z-index: auto !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #presentation > section:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  #presentation > section > svg[data-marpit-svg] {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  #presentation > section > svg > foreignObject > section {
+    break-before: auto !important;
+    page-break-before: auto !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .gatedratico-stage.has-logo #presentation > section::after {
+    content: "";
+    position: absolute;
+    top: 3.47%;
+    right: 3.9%;
+    width: 14%;
+    aspect-ratio: var(--gatedratico-logo-aspect, 10 / 3);
+    background: var(--gatedratico-logo) top right / contain no-repeat;
+    z-index: 10;
+    pointer-events: none;
+  }
+}

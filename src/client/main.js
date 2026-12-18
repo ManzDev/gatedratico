@@ -21,6 +21,7 @@ const responsive = setupResponsiveDeck(deck);
 
 setupSidebar(deck, {
   title: document.title,
+  actions: context.getSidebarActions(),
   onNavigate: (index) => responsive.scrollToSlide(index, 'smooth'),
 });
 

@@ -39,6 +39,7 @@ export default {
       'split-slide',
       'interactive-step',
       'paint-mode',
+      'pdf-export',
       'preview-code',
       'show-demo',
     ],
